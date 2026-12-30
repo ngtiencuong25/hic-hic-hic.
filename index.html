@@ -1,0 +1,1356 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050913">
+<title>VẪN Ở ĐÂY — A cinematic story</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box}html,body{margin:0;width:100%;background:#050913;color:#e8eff9;font-family:'DM Sans',sans-serif}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 62% 46%,transparent 14%,#05091335 58%,#050913ed 100%),linear-gradient(0deg,#050913 0%,transparent 27%,transparent 75%,#05091388 100%);z-index:1}
+.rain{position:fixed;inset:-20%;z-index:2;pointer-events:none;opacity:.26;background-image:repeating-linear-gradient(105deg,transparent 0 22px,#a9c7e51c 23px,#a9c7e51c 24px,transparent 25px 53px);background-size:180px 260px;animation:rain 1.1s linear infinite}
+@keyframes rain{to{background-position:-30px 260px}}
+.grain{position:fixed;inset:-50%;z-index:5;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+.veil{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:#000}
+.veil.fade{animation:vfade 1.4s ease both}
+.veil.flash{background:#dfeaff;animation:vflash 1s ease both}
+.veil.soft{background:#9ac0ff;animation:vsoft 1.6s ease both}
+.veil.warm{background:#ffb878;animation:vsoft 1.6s ease both}
+@keyframes vfade{0%{opacity:0}45%{opacity:1}100%{opacity:0}}
+@keyframes vflash{0%{opacity:0}15%{opacity:.6}100%{opacity:0}}
+@keyframes vsoft{0%{opacity:0}40%{opacity:.22}100%{opacity:0}}
+.ui{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,5vw,62px);pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:10px;letter-spacing:.34em;color:#b6c8df}.chapterNo{font-size:10px;letter-spacing:.24em;color:#8094b0}
+.copy{width:min(510px,100%);margin-top:auto;margin-bottom:clamp(75px,12vh,130px);pointer-events:auto;transition:opacity 1s ease}
+.eyebrow{font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:#8daed6;margin-bottom:18px}
+h1{font:400 clamp(43px,7vw,82px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.025em;margin:0 0 18px;text-shadow:0 0 38px #89b9f52b}
+.description{font:300 clamp(14px,1.5vw,16px)/1.85 'DM Sans',sans-serif;color:#bdc9d8;max-width:480px;max-height:min(40vh,340px);overflow-y:auto;padding-right:10px;scrollbar-width:thin}
+.para{opacity:0;transition:opacity .4s ease;margin:0 0 .9em}
+.para.show{opacity:1}
+.rule{height:1px;width:58px;background:linear-gradient(90deg,#a8c9f2,transparent);margin:27px 0 20px}
+.controls{display:flex;align-items:center;gap:14px;pointer-events:auto;flex-wrap:wrap}
+.btn{border:1px solid #819ab755;background:#0b1424a8;color:#d8e6f8;padding:12px 17px;font:400 9px 'DM Sans';letter-spacing:.19em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(10px);transition:.25s}
+.btn:hover{background:#20344f;border-color:#a9c8ec}
+.btn.on{border-color:#c5dcfa;color:#fff}
+.btn[hidden]{display:none}
+.dot{width:14px;height:2px;background:#52647b;transition:.3s;cursor:pointer}.dot.active{background:#c5dcfa;box-shadow:0 0 9px #9dc8fa}
+.hint{font-size:9px;letter-spacing:.2em;color:#778ba6;text-transform:uppercase}
+.bottom{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.fade{animation:fade .9s ease both}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Chế độ phim: ẩn giao diện, chỉ còn cảnh và âm thanh */
+/* Màn mở đầu: màn hình đen, chạm để bắt đầu */
+.start{position:fixed;inset:0;z-index:7;background:#02040a;display:flex;align-items:center;justify-content:center;transition:opacity 2.6s ease}
+.start.gone{opacity:0;pointer-events:none}
+
+
+/* Lớp kết */
+.finale{position:fixed;left:clamp(22px,5vw,62px);bottom:clamp(75px,12vh,130px);width:min(560px,calc(100% - 44px));z-index:3;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+body.finale .finale{opacity:1}
+body.finale .copy{opacity:0;pointer-events:none}
+.fl{font:italic 300 clamp(17px,2vw,23px)/1.75 'Playfair Display',Georgia,serif;color:#dbe6f5;margin:0 0 14px;opacity:0;transform:translateY(10px);transition:opacity 2.4s ease,transform 2.4s ease}
+.fl.show{opacity:1;transform:none}
+.fl.final{font:400 clamp(30px,4.4vw,52px)/1.2 'Playfair Display',Georgia,serif;font-style:normal;letter-spacing:.12em;color:#f4f8ff;margin-top:30px;text-shadow:0 0 38px #89b9f544}
+.replay{margin-top:26px;opacity:0;pointer-events:none;transition:opacity 1.5s ease}
+.fl.extra{display:none;color:#cfe0f5}
+.fl.extra.on{display:block}
+.replay.show{opacity:1;pointer-events:auto}
+
+/* Ký ức và chương bí mật */
+.memory{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:#02050ccc;opacity:0;pointer-events:none;transition:opacity .8s}
+.memory.open{opacity:1;pointer-events:auto}
+.memory .card{max-width:460px;margin:24px;padding:34px 36px;border:1px solid #819ab744;background:#081122e6;text-align:center}
+.memory .label{font-size:9px;letter-spacing:.3em;color:#8daed6;text-transform:uppercase;margin-bottom:16px}
+.memory h3{font:400 22px/1.3 'Playfair Display',Georgia,serif;margin:0 0 14px;color:#f1f6ff}
+.memory p{font:italic 300 17px/1.9 'Playfair Display',Georgia,serif;color:#e3ecf8;margin:0 0 26px}
+.memimg img{max-width:100%;max-height:260px;margin-bottom:18px;border:1px solid #819ab744}
+@media(max-width:600px){.ui{padding:22px}.copy{margin-bottom:100px}.hint{display:none}.bottom{align-items:center}.controls{gap:7px}.btn{padding:11px 12px;font-size:8px}.progress{gap:3px;margin-left:2px}.dot{width:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas><div class="rain"></div><div class="grain"></div><div class="veil" id="veil"></div>
+
+<div class="ui">
+ <div class="top"><div class="brand">VẪN Ở ĐÂY <span style="color:#647b98">/</span> A CINEMATIC STORY</div><div class="chapterNo" id="chapterNo">00 — 11</div></div>
+ <section class="copy" aria-live="polite">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="title"></h1>
+  <div class="description" id="description"></div>
+  <div class="rule"></div>
+  <div class="bottom">
+   <div class="controls"><button class="btn" id="next">Tiếp theo →</button></div>
+   <div class="hint">Một hành trình qua những ký ức</div>
+  </div>
+ </section>
+</div>
+
+<div class="finale" id="finale" aria-live="polite">
+ <p class="fl final">VẪN Ở ĐÂY.</p>
+ <p class="fl">Giữa hai nơi xa cách, đã từng có hai người cố gắng tìm đường đến với nhau.</p>
+ <p class="fl">"Anh từng mong một ngày được đứng cạnh em, nhưng cuối cùng lại phải học cách bước tiếp khi em vẫn ở một nơi rất xa."</p>
+ <p class="fl">— Một câu chuyện chưa từng là giả dối.</p>
+ <p class="fl extra">Lần này, anh để ý một điều mới: đốm sáng ấy vẫn ở đúng chỗ, chỉ là anh đã đứng xa hơn.</p>
+ <button class="btn replay" id="replayBtn">Xem lại từ đầu</button>
+</div>
+
+<div id="spacer" aria-hidden="true"></div>
+<div class="start" id="start"><button class="btn" id="startBtn">Chạm để bắt đầu</button></div>
+
+</div>
+
+<div class="memory" id="memory" role="dialog" aria-modal="true">
+ <div class="card">
+  <div class="label" id="memLabel">Ký ức</div>
+  <div class="memimg" id="memImg"></div>
+  <h3 id="memTitle"></h3>
+  <p id="memoryText"></p>
+  <button class="btn" id="memoryClose">Đóng</button>
+ </div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ================= NỘI DUNG 12 CHƯƠNG ================= */
+const chapters=[
+ ["00 · MỞ ĐẦU","Vẫn ở đây.",`Có lẽ, yêu xa là khi hai người vẫn thuộc về cuộc sống của nhau, nhưng lại chẳng thể xuất hiện bên cạnh nhau mỗi khi cần. Là khi nhớ một người đến mức chỉ muốn được gặp ngay lúc ấy, nhưng thứ duy nhất có thể làm là mở điện thoại, nhìn lại những dòng tin nhắn cũ và tự nhủ rằng rồi sẽ có ngày được gặp.
+
+Anh và em đã từng bắt đầu bằng những điều rất nhỏ. Một vài dòng tin nhắn, những cuộc trò chuyện kéo dài, những lần chờ nhau online. Chúng ta đã từng cố gắng vượt qua khoảng cách bằng tất cả những gì mình có.
+
+Nhưng anh không ngờ rằng, khoảng cách lớn nhất sau này lại chẳng còn nằm giữa hai nơi chúng ta sống, mà nằm giữa hai trái tim từng rất muốn hướng về nhau.
+
+Đến cuối cùng, một người đã bỏ rơi, còn một người vẫn giữ lại những điều chưa kịp nói.`],
+
+ ["01 · KHỞI ĐẦU","Lần đầu gặp nhau.",`Chúng ta gặp nhau qua một thế giới mà chẳng ai nghĩ rằng có thể tìm thấy một người quan trọng đến vậy. Ban đầu chỉ là những cuộc trò chuyện bình thường, những lần tình cờ gặp nhau, chẳng có gì chắc chắn rằng hai người ở hai nơi xa lạ sẽ có thể bước vào cuộc sống của nhau.
+
+Anh chẳng biết em đang ở đâu khi ấy, đang làm gì, hay một ngày của em đã trôi qua như thế nào. Anh chỉ biết rằng mỗi lần nhìn thấy em xuất hiện, anh lại có thêm một lý do để bắt đầu một cuộc trò chuyện.
+
+Khoảng cách khi ấy dường như chẳng đáng kể. Bởi chúng ta chưa nghĩ quá xa, chưa biết sau này sẽ phải đối mặt với những gì. Chỉ đơn giản là hai người xa lạ, vô tình tìm thấy nhau giữa rất nhiều người.
+
+Và anh đã không biết rằng, người mình gặp qua một màn hình nhỏ lại có ngày trở thành người khiến mình nhớ đến nhiều như thế.`],
+
+ ["02 · GẮN KẾT","Những cuộc trò chuyện.",`Dần dần, những tin nhắn trở thành một phần quen thuộc trong ngày của anh. Anh quen với việc chờ em trả lời, quen với những câu chuyện chẳng đầu chẳng cuối, quen với việc kể em nghe cả những chuyện nhỏ nhặt nhất mà trước đây anh chẳng nghĩ cần phải chia sẻ với ai.
+
+Có những hôm chúng ta nói chuyện đến tận khuya. Dù chẳng thể ngồi cạnh nhau, anh vẫn cảm thấy khoảng cách giữa hai đứa như ngắn lại mỗi khi nghe giọng em qua điện thoại.
+
+Anh nhớ những lần nhìn thấy tên em sáng lên trên màn hình, nhớ cảm giác vui chỉ vì nhận được một tin nhắn, nhớ cả những lúc chẳng có chuyện gì để nói nhưng vẫn muốn ở đó cùng nhau.
+
+Có lẽ, đối với những người yêu xa, một tin nhắn đôi khi không chỉ là vài dòng chữ. Nó là cách duy nhất để biết rằng người ở đầu bên kia vẫn đang nghĩ đến mình.`],
+
+ ["03 · RUNG ĐỘNG","Dần trở nên đặc biệt.",`Anh chẳng nhớ chính xác mình bắt đầu thích em từ khi nào. Có thể là từ những lần em quan tâm anh, từ giọng nói mỗi khi hai đứa gọi điện, hay từ những điều rất nhỏ mà em vô tình làm nhưng anh lại nhớ mãi.
+
+Anh bắt đầu muốn biết em đã thức dậy chưa, hôm nay có vui không, có chuyện gì khiến em buồn không. Anh muốn trở thành người đầu tiên em nghĩ đến khi có chuyện vui, và cũng là người em có thể tìm đến khi chẳng ổn chút nào.
+
+Đôi lúc anh cũng tự hỏi liệu tình cảm của hai người ở xa nhau có đủ chân thật không. Nhưng mỗi lần nghe em gọi tên mình, mỗi lần thấy em dành thời gian cho anh giữa cuộc sống riêng của em, anh lại có thêm niềm tin.
+
+Anh biết mình không thể xuất hiện trước mặt em bất cứ lúc nào, nhưng anh đã thật lòng muốn trở thành một người luôn có mặt trong những điều quan trọng của cuộc đời em.`],
+
+ ["04 · HẠNH PHÚC","Chúng ta từng rất vui.",`Anh vẫn nhớ những buổi tối hai đứa cùng chơi game, những lần vừa chơi vừa nói chuyện, những cuộc gọi kéo dài dù chẳng ai có chuyện gì đặc biệt để kể. Có những lúc chỉ cần nghe tiếng em cười thôi, anh cũng cảm thấy ngày hôm ấy đã đủ vui rồi.
+
+Chúng ta từng có những khoảnh khắc rất bình thường, nhưng với anh lại đáng nhớ vô cùng. Một lời chúc ngủ ngon, một lần em chủ động nhắn tin, một buổi tối cả hai cùng thức muộn, hay đơn giản là việc biết rằng ở một nơi nào đó vẫn có em đang nghĩ đến anh.
+
+Anh từng tưởng tượng về ngày hai đứa có thể gặp nhau ngoài đời, không còn phải nhìn nhau qua màn hình, không còn phải nói lời tạm biệt chỉ vì cuộc gọi đã kết thúc.
+
+Anh đã mong chờ ngày ấy rất nhiều. Mong được đứng trước mặt em, được nghe giọng em mà không cần tai nghe, được cùng em đi qua những điều nhỏ bé mà những cặp đôi ở gần nhau vẫn có thể làm mỗi ngày.
+
+Khi ấy, khoảng cách chỉ giống như một thử thách mà chúng ta tin rằng sẽ vượt qua được.`],
+
+ ["05 · LỜI HỨA","Những lời hứa ở hai đầu khoảng cách.",`Chúng ta từng nói về ngày gặp nhau, về những điều sẽ làm khi được ở cạnh nhau, về những lần nắm tay, những chuyến đi và cả những ngày bình thường mà hai đứa sẽ không còn phải nhớ nhau qua màn hình nữa.
+
+Anh đã từng tin rằng khoảng cách không thể lớn hơn tình cảm nếu cả hai thật sự muốn giữ lấy nhau. Anh không cần mỗi ngày phải có những điều quá lớn lao, chỉ mong dù bận đến đâu, chúng ta vẫn dành cho nhau một chút thời gian và sự quan tâm.
+
+Anh từng nghĩ chỉ cần cả hai cùng cố gắng, dù xa đến đâu cũng sẽ có một ngày được gần nhau. Rằng những lần nhớ nhung, những cuộc gọi lúc đêm muộn và những ngày phải chờ đợi rồi sẽ trở thành kỷ niệm.
+
+Nhưng anh không ngờ rằng, có những lời hứa được nói ra khi hai người đang rất thương nhau, rồi lại trở thành điều khiến một người đau lòng nhất khi mọi thứ thay đổi.`],
+
+ ["06 · RẠN NỨT","Những vết nứt không nhìn thấy.",`Yêu xa vốn đã khó, nhưng có lẽ khó nhất là khi một người buồn, người còn lại chỉ có thể hỏi qua màn hình rằng em ổn không, anh có chuyện gì vậy. Không thể nhìn thấy ánh mắt, không thể biết đối phương đang thực sự cảm thấy thế nào, đôi khi một câu nói vô tình cũng đủ khiến cả hai suy nghĩ rất lâu.
+
+Những tin nhắn bắt đầu ngắn hơn. Những cuộc gọi thưa dần. Có những lúc anh muốn kể em nghe một chuyện gì đó, nhưng lại sợ mình đang làm phiền. Có những lúc anh chờ một lời hỏi han, nhưng cuối cùng chỉ nhận lại sự im lặng.
+
+Anh biết bản thân cũng có lỗi. Có lúc anh chưa đủ tinh tế, chưa biết cách quan tâm đúng lúc, chưa hiểu được những điều em cần. Anh cũng từng có những lời nói khiến em buồn mà lúc ấy lại không nhận ra.
+
+Anh chỉ ước rằng khi có điều gì không vui, chúng ta có thể nói với nhau nhiều hơn một chút. Bởi điều đáng sợ nhất không phải là hai người ở cách xa nhau, mà là khi cả hai bắt đầu cảm thấy cô đơn ngay trong chính mối quan hệ của mình.`],
+
+ ["07 · LẦN BỊ BỎ RƠI THỨ NHẤT","Em bỏ rơi anh lần thứ nhất.",`Ngày em bỏ rơi anh, màn hình điện thoại vẫn vậy, những ứng dụng vẫn ở đó, những cuộc trò chuyện cũ vẫn còn nguyên, chỉ có người anh mong chờ là không còn xuất hiện như trước nữa.
+
+Anh đã nhiều lần mở lại đoạn tin nhắn cũ, đọc những câu chuyện mà hai đứa từng nói với nhau, nhìn những hình ảnh từng khiến anh vui. Anh cứ nghĩ có lẽ em chỉ cần một khoảng thời gian, có lẽ rồi em sẽ quay lại, có lẽ mọi chuyện chưa thực sự kết thúc.
+
+Anh nhớ em theo một cách rất khó giải thích. Muốn hỏi hôm nay em thế nào nhưng lại không biết mình còn có quyền hỏi hay không. Muốn gọi cho em, muốn nghe em nói một câu thôi, nhưng rồi lại sợ rằng sự xuất hiện của mình sẽ khiến em khó xử.
+
+Anh đã từng nghĩ yêu xa chỉ cần đủ kiên nhẫn là được. Nhưng lần đầu tiên em bỏ rơi anh, anh mới hiểu cảm giác bất lực khi muốn giữ một người mà chẳng thể làm gì ngoài việc đứng ở đầu bên này của khoảng cách.`],
+
+ ["08 · TRỞ LẠI","Em quay về.",`Rồi em lại xuất hiện trong cuộc sống của anh. Có lẽ em không biết rằng anh đã vui đến mức nào khi nhìn thấy tin nhắn từ em, khi lại được nghe giọng nói quen thuộc, khi cảm giác tưởng như đã mất bỗng nhiên có cơ hội trở về.
+
+Anh đã có rất nhiều điều muốn hỏi. Muốn biết em đã trải qua những gì, vì sao em bỏ rơi anh, liệu trong khoảng thời gian ấy em có từng nhớ đến anh không. Nhưng cuối cùng, anh lại chẳng muốn biến lần trở lại ấy thành một cuộc nói chuyện đầy trách móc.
+
+Anh chọn tin thêm một lần nữa. Anh muốn nghĩ rằng có lẽ cả hai đã hiểu nhau hơn, rằng những chuyện cũ sẽ không lặp lại, rằng lần này chúng ta sẽ biết cách giữ gìn tình cảm tốt hơn.
+
+Nhưng sâu bên trong, anh vẫn có một nỗi sợ mà chẳng biết phải kể với ai. Anh vui vì em đã trở lại, nhưng cũng sợ một ngày nào đó, anh lại phải nhìn màn hình điện thoại và nhận ra em đã không còn ở đó nữa.`],
+
+ ["09 · LẦN BỊ BỎ RƠI THỨ HAI","Lần thứ hai em bỏ rơi anh.",`Anh đã từng nghĩ sau lần đầu tiên, chúng ta sẽ biết cách trân trọng nhau hơn. Anh đã cố gắng nhiều hơn, cố gắng quan tâm, cố gắng lắng nghe, cố gắng không để những chuyện cũ khiến cả hai phải buồn thêm một lần nữa.
+
+Nhưng rồi khoảng cách lại trở nên xa hơn. Những cuộc gọi từng khiến anh mong chờ giờ đây lại trở thành điều anh không dám chắc có thể thực hiện. Những tin nhắn từng nối hai người lại với nhau dần trở nên thưa thớt.
+
+Lần này anh đã cố níu giữ. Anh muốn nói rằng anh vẫn còn thương em, rằng anh vẫn muốn có một ngày được gặp em, rằng chúng ta đã đi qua nhiều chuyện như vậy rồi, anh không muốn mọi thứ kết thúc thêm một lần nữa.
+
+Nhưng anh dần nhận ra mình không thể một mình lấp đầy khoảng cách giữa hai người. Anh có thể chờ một tin nhắn, có thể dành thời gian, có thể cố gắng sửa những điều mình làm chưa tốt, nhưng anh không thể thay em quyết định rằng chúng ta có nên tiếp tục hay không.
+
+Lần thứ hai ấy khiến anh đau hơn lần đầu, bởi anh đã từng hy vọng rằng mình sẽ không phải trải qua cảm giác này thêm một lần nào nữa.`],
+
+ ["10 · LẦN BỊ BỎ RƠI THỨ BA","Lần thứ ba em bỏ rơi anh.",`Và rồi em lại bỏ rơi anh. Lần thứ ba. Anh chẳng biết phải gọi cảm giác này là gì nữa. Buồn, hụt hẫng, thất vọng, hay chỉ đơn giản là mệt mỏi vì phải một lần nữa chấp nhận sự vắng mặt của người mình từng mong được gặp nhất.
+
+Điện thoại vẫn sáng mỗi ngày, thông báo vẫn đến từ những nơi khác, nhưng anh lại chẳng còn thấy điều mình từng mong chờ. Có những lúc anh vô thức mở khung trò chuyện, định kể em nghe một chuyện vừa xảy ra, rồi chợt nhớ rằng có lẽ chẳng còn ai ở đầu bên kia chờ nghe nữa.
+
+Anh nhớ những lần chúng ta gọi điện, nhớ giọng em, nhớ những buổi tối hai đứa cùng chơi game, nhớ cả những kế hoạch gặp nhau mà có lẽ sẽ chẳng biết đến bao giờ mới thành hiện thực.
+
+Điều khiến anh đau nhất không phải là khoảng cách địa lý, mà là việc hai người từng cố gắng vượt qua khoảng cách ấy, cuối cùng lại không thể giữ được nhau.
+
+Anh không biết em có còn nhớ những điều chúng ta từng hứa không. Anh cũng không biết liệu có một ngày em lại xuất hiện hay không. Chỉ biết rằng lần này, anh đã thật sự không còn biết phải hy vọng như thế nào nữa.`],
+
+ ["11 · KẾT THÚC MỞ","Vẫn ở đây.",`Đã có một khoảng thời gian anh nghĩ rằng chỉ cần cố gắng thêm một chút, chỉ cần chờ thêm một chút, rồi sẽ có ngày khoảng cách giữa hai đứa không còn là những con số trên bản đồ hay những giờ phút nhìn nhau qua màn hình.
+
+Anh từng muốn được gặp em ngoài đời, muốn được cùng em đi qua những con đường bình thường, muốn được nghe em cười ngay bên cạnh thay vì qua chiếc loa nhỏ. Những điều tưởng chừng đơn giản ấy, với anh khi đó lại là cả một ước mơ.
+
+Bây giờ, anh vẫn nhớ. Nhớ những cuộc gọi, những tin nhắn, những lần chờ em online và cả những dự định chưa kịp thực hiện. Anh không muốn phủ nhận những ngày tháng ấy, bởi dù kết thúc ra sao, chúng vẫn từng là khoảng thời gian anh thật lòng hạnh phúc.
+
+Có thể một ngày nào đó, chúng ta sẽ gặp lại. Có thể khi ấy mọi thứ đã khác, cả anh và em đều đã bước sang những chặng đường riêng. Anh không biết liệu mình còn có thể đứng cạnh em như từng mong muốn hay không.
+
+Nhưng nếu có cơ hội gặp lại, anh hy vọng chúng ta sẽ không phải nhìn nhau qua một màn hình nữa.
+
+Còn bây giờ, anh sẽ học cách sống tiếp, học cách không chờ một thông báo để cảm thấy vui, học cách trân trọng những gì đã qua mà không để bản thân mãi mắc kẹt trong đó.
+
+Em từng ở một nơi rất xa, nhưng đã có lúc em là người gần anh nhất. Và có lẽ, điều anh tiếc nhất là chúng ta đã từng gần nhau đến thế, dù chưa một lần thật sự đứng cạnh nhau.`]
+];
+
+/* ================= NHẬT KÝ KÝ ỨC =================
+   Chủ dự án chỉnh danh sách này để thêm kỷ niệm.
+   ch: chương hiện mảnh kính | off: [dx, y, dz] vị trí mảnh kính so với giữa hai người
+   img: đường dẫn ảnh (ví dụ 'images/ky-uc-1.jpg'), để trống nếu không có ảnh
+   date: ngày tháng, hiển thị dưới tiêu đề */
+const MEMORY_JOURNAL=[
+ {ch:2, title:'Tin nhắn chúc ngủ', date:'', text:'Một tin nhắn ngắn ngủi, nhưng anh đọc đi đọc lại mỗi đêm.', img:'', off:[-1.1,1.4,.6]},
+ {ch:4, title:'Buổi tối mưa', date:'', text:'Một buổi tối mưa, hai người cùng cười vì một chuyện chẳng đáng nhớ.', img:'', off:[0,2.3,.7]},
+ {ch:8, title:'Đừng vội đi', date:'', text:'Em từng nói: đừng vội đi, cứ ngồi đây thêm một chút.', img:'', off:[1.0,1.2,.6]}
+];
+const SECRET_TEXT='Nếu bạn tìm thấy điều này, có lẽ bạn cũng từng đợi một ai đó. Cảm ơn vì đã ở lại đến đây.';
+const UNSENT=['Anh nhớ em.','Xin lỗi vì đã im lặng.','Đừng bỏ anh lại.','Em có ổn không?','Anh vẫn đợi.','Lẽ ra anh nên nói sớm hơn.'];
+
+/* ================= CẢNH 3D THEO TỪNG CHƯƠNG =================
+   ax/bx: vị trí anh (A) và em (B) | brA/brB: độ sáng | bDis: em tan rã
+   ribbon/brk/shake: dải ký ức, đứt đoạn, dao động | streams/ring/crack/flicker
+   horizon: đường chân trời | rain/rainEnd: mưa | dot/puddle: đốm sáng và vệt sáng trên mặt đất ướt
+   msg: lời chưa gửi | clockOn/clockSpd: đồng hồ thời gian | glass/crackG: lớp kính vô hình
+   fog: sương thể tích | slow: tốc độ thời gian (chậm khi chia xa)
+   move: dáng đi | cam/look: camera | bg/tA/tB: màu nền và màu hạt */
+const WARM={tA:0xffe3c0,tB:0xffd0e0};
+const base={ax:1,bx:2.2,bDis:0,brA:.9,brB:.9,ribbon:0,brk:0,shake:0,ring:0,streams:0,crack:0,flicker:0,
+ rain:0,rainEnd:0,dot:0,rotA:0,move:.15,horizon:0,msg:0,clockOn:0,clockSpd:.5,glass:0,crackG:0,fog:.4,slow:1,puddle:0,warp:0,dof:.01,
+ bg:0x060b1c,tA:0xa8d0ff,tB:0xffd9b8,cam:[0,.6,10.5],look:[0,.1,0]};
+const SCENES=[
+ {...base,ax:1.6,bx:1.6,brA:0,brB:0,dot:1,fog:.3,bg:0x020306,cam:[0,.6,11.5],look:[1.6,0,0]},
+ {...base,ax:0,bx:4.2,move:1,fog:.4,bg:0x040810,cam:[0,.6,10.5],look:[1.4,.1,0]},
+ {...base,ax:.4,bx:3.2,streams:1,move:.3,fog:.4,bg:0x050a18,cam:[.4,.8,10],look:[1.3,.1,0]},
+ {...base,ax:.8,bx:2.4,streams:.3,move:1,glass:.35,crackG:2,bg:0x060b1c,cam:[0,.5,9.5],look:[1.5,.1,0]},
+ {...base,ax:1,bx:2.2,ribbon:1,move:.2,crackG:2,dof:.003,fog:.3,bg:0x161035,...WARM,cam:[0,.6,9.8],look:[1.6,.1,0]},
+ {...base,ax:1,bx:2.2,ribbon:.5,ring:1,move:.1,msg:1,bg:0x181238,...WARM,cam:[0,1.2,11],look:[1.6,.2,0]},
+ {...base,ax:1,bx:2.2,ribbon:.6,brk:.45,shake:1,crack:1,flicker:1,move:.05,msg:1,clockOn:1,clockSpd:4,glass:.5,crackG:6,warp:.6,fog:.9,bg:0x0a0a18,cam:[-1,.4,9],look:[1.1,.1,0]},
+ {...base,ax:.9,bx:2.5,bDis:.65,crack:.3,move:.3,clockOn:1,clockSpd:0,slow:.45,dof:.02,warp:.3,fog:.9,bg:0x06070f,cam:[.6,.5,10],look:[1.5,0,0]},
+ {...base,ax:1,bx:2.2,ribbon:.25,brk:.2,move:.2,clockOn:1,clockSpd:.8,glass:.2,crackG:3,fog:.5,bg:0x0d0f1e,cam:[0,.6,10],look:[1.5,0,0]},
+ {...base,ax:.2,bx:3.8,move:.3,msg:1,clockOn:1,clockSpd:0,glass:.4,crackG:4,slow:.5,dof:.02,warp:.4,fog:.8,bg:0x06070f,cam:[0,.6,11.5],look:[2,0,0]},
+ {...base,ax:.6,bx:3.8,bDis:1,rain:.4,move:.05,clockOn:1,clockSpd:0,slow:.35,dof:.02,warp:.6,fog:.9,bg:0x05060c,cam:[0,.6,12],look:[1.2,0,0]},
+ {...base,ax:1.6,bx:3.8,bDis:1,brA:.7,rotA:Math.PI,rainEnd:1,dot:1,horizon:0,move:0,puddle:1,slow:.6,dof:.025,fog:.7,bg:0x03040a,cam:[0,1.6,17],look:[-1,1.4,-10]}
+];
+const NUM_KEYS=['ax','bx','bDis','brA','brB','ribbon','brk','shake','ring','streams','crack','flicker','rain','rainEnd',
+ 'dot','rotA','move','horizon','msg','clockOn','clockSpd','glass','crackG','fog','slow','puddle','warp','dof'];
+const cur={};for(const k of NUM_KEYS)cur[k]=SCENES[0][k];
+cur.dot=0;
+const C=h=>new THREE.Color(h);
+const BG=SCENES.map(s=>C(s.bg)),TA=SCENES.map(s=>C(s.tA)),TB=SCENES.map(s=>C(s.tB));
+const curBg=C(SCENES[0].bg),curTA=C(SCENES[0].tA),curTB=C(SCENES[0].tB);
+const DOT_POS=new THREE.Vector3(-3.6,3.0,-26);
+const WIND=new THREE.Vector3(.5,.15,0);
+const camCur=new THREE.Vector3(0,.6,16),lookCur=new THREE.Vector3(0,.1,0);
+
+/* ================= ÂM THANH KHÔNG GIAN ================= */
+const SOUND=[
+ {f:110,pad:.03,rain:0,wind:0,cut:400},{f:146.8,pad:.05,rain:0,wind:0,cut:600},
+ {f:164.8,pad:.05,rain:0,wind:0,cut:700},{f:130.8,pad:.06,rain:0,wind:0,cut:800},
+ {f:196,pad:.08,rain:0,wind:0,cut:1200},{f:174.6,pad:.07,rain:0,wind:0,cut:900},
+ {f:98,pad:.04,rain:0,wind:.02,cut:300},{f:87.3,pad:.03,rain:.05,wind:.05,cut:400},
+ {f:130.8,pad:.06,rain:0,wind:.03,cut:800},{f:110,pad:.04,rain:.08,wind:.08,cut:500},
+ {f:82.4,pad:.02,rain:.25,wind:.12,cut:400},{f:73.4,pad:.02,rain:.35,wind:.1,cut:600}
+];
+// Nhạc: music1.mp3 cho các chương, music2.mp3 cho cảnh kết. Đặt cùng thư mục với index.html.
+const bgMusic1=new Audio('music1.mp3');
+const bgMusic2=new Audio('music2.mp3');
+for(const m of [bgMusic1,bgMusic2]){m.loop=true;m.preload='auto'}
+bgMusic1.volume=0;bgMusic2.volume=0;
+let ac=null,master,padOsc1,padOsc2,padGain,lp,rainGain,windGain,soundOn=false;
+function startAudio(){
+ if(ac){ac.resume();return}
+ ac=new (window.AudioContext||window.webkitAudioContext)();
+ master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+ lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=400;lp.connect(master);
+ padGain=ac.createGain();padGain.gain.value=0;padGain.connect(lp);
+ padOsc1=ac.createOscillator();padOsc1.type='sine';padOsc1.frequency.value=110;padOsc1.connect(padGain);padOsc1.start();
+ padOsc2=ac.createOscillator();padOsc2.type='triangle';padOsc2.frequency.value=165;padOsc2.detune.value=-7;padOsc2.connect(padGain);padOsc2.start();
+ const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const rs=ac.createBufferSource();rs.buffer=buf;rs.loop=true;
+ const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.6;
+ rainGain=ac.createGain();rainGain.gain.value=0;
+ rs.connect(bp);bp.connect(rainGain);rainGain.connect(master);rs.start();
+ const ws=ac.createBufferSource();ws.buffer=buf;ws.loop=true;
+ const wl=ac.createBiquadFilter();wl.type='lowpass';wl.frequency.value=500;
+ windGain=ac.createGain();windGain.gain.value=0;
+ ws.connect(wl);wl.connect(windGain);windGain.connect(master);ws.start(0,1);
+ setAudioState(chapter);
+}
+function setAudioState(i){
+ if(!ac)return;
+ const s=SOUND[i],t=ac.currentTime;
+ padOsc1.frequency.setTargetAtTime(s.f,t,1.5);
+ padOsc2.frequency.setTargetAtTime(s.f*1.5,t,1.5);
+ padGain.gain.setTargetAtTime(s.pad,t,1.5);
+ rainGain.gain.setTargetAtTime(s.rain,t,1.5);
+ windGain.gain.setTargetAtTime(s.wind,t,2);
+ lp.frequency.setTargetAtTime(s.cut,t,1.5);
+}
+function tone(f,dur,type,vol,glideTo,pan=0){
+ if(!ac)return;
+ const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+ o.type=type;o.frequency.setValueAtTime(f,t);
+ if(glideTo)o.frequency.exponentialRampToValueAtTime(glideTo,t+dur);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);
+ if(ac.createStereoPanner){const sp=ac.createStereoPanner();sp.pan.value=pan;g.connect(sp);sp.connect(master)}
+ else g.connect(master);
+ o.start(t);o.stop(t+dur+.05);
+}
+function chime(notes){notes.forEach((f,i)=>setTimeout(()=>tone(f,2.2,'triangle',.1,0,i%2?.4:-.4),i*200))}
+function shimmer(low){tone(low?500:1400,2.2,'sine',.08,low?90:200,0)}
+function crackSfx(){
+ if(!ac)return;
+ const t=ac.currentTime,len=ac.sampleRate*.4,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+ const src=ac.createBufferSource();src.buffer=buf;
+ const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=1500;
+ const g=ac.createGain();g.gain.value=.5;
+ src.connect(hp);hp.connect(g);g.connect(master);src.start(t);
+}
+function thump(){tone(60,2.5,'sine',.25,35,0)}
+const SFX={2:()=>chime([523,659,784]),6:()=>crackSfx(),7:()=>shimmer(false),8:()=>chime([392,523,659,784]),10:()=>{shimmer(true);thump()},11:()=>chime([330,392,523])};
+
+// Âm thanh tự phát sau lần chạm đầu tiên, không có nút tắt
+function startSound(){
+ if(!ac)startAudio();
+ if(ac.state==='suspended')ac.resume().catch(()=>{});
+ master.gain.setTargetAtTime(.6,ac.currentTime,.5);
+ soundOn=true;
+ bgMusic1.volume=.5;bgMusic1.play().catch(()=>{});
+}
+
+/* ================= RENDERER / SCENE ================= */
+const canvas=document.querySelector('#scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+const PR=()=>Math.min(devicePixelRatio,2);
+renderer.setPixelRatio(PR());
+renderer.setSize(innerWidth,innerHeight);
+renderer.setClearColor(curBg);
+const scene=new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xbcd6ff,0x05070d,1.2));
+const camera=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,120);
+camera.position.copy(camCur);camera.lookAt(lookCur);
+const FOV_K=2*Math.tan(THREE.MathUtils.degToRad(17.5));
+const pxScale=()=>innerHeight*PR()/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+function radialTex(){
+ const c=document.createElement('canvas');c.width=c.height=128;
+ const g=c.getContext('2d');
+ const gr=g.createRadialGradient(64,64,0,64,64,64);
+ gr.addColorStop(0,'rgba(255,255,255,1)');
+ gr.addColorStop(.18,'rgba(255,255,255,.55)');
+ gr.addColorStop(1,'rgba(255,255,255,0)');
+ g.fillStyle=gr;g.fillRect(0,0,128,128);
+ return new THREE.CanvasTexture(c);
+}
+const glowTex=radialTex();
+
+/* ================= SHADER HẠT SÁNG ================= */
+const vert=`
+attribute float aSeed;
+attribute vec3 aDir;
+attribute float aSize;
+attribute float aGroup;
+attribute vec3 aPivot;
+uniform float uDis;
+uniform float uTime;
+uniform float uBright;
+uniform float uPx;
+uniform float uMove;
+uniform vec3 uWind;
+uniform float uWarp;
+uniform vec2 uLook;
+uniform float uBow;
+uniform float uCry;
+uniform float uArmUp;
+uniform float uKneel;
+uniform float uWipe;
+varying float vA;
+vec3 swing(vec3 p, vec3 pv, float a){
+  vec3 d = p - pv;
+  float c = cos(a), s = sin(a);
+  return vec3(p.x, pv.y + d.y*c - d.z*s, pv.z + d.z*c + d.y*s);
+}
+void main(){
+  float gone = smoothstep(aSeed*0.75, aSeed*0.75+0.25, uDis);
+  float e = uDis*uDis;
+  vec3 p = position;
+  // dáng đi, tay đưa lên mặt, lau nước mắt, quỳ xuống
+  if(aGroup>0.5 && aGroup<4.5){
+    float ph = (aGroup<1.5 || aGroup>3.5) ? 0.0 : 3.14159;
+    float a = sin(uTime*1.4 + ph) * 0.12 * uMove * (aGroup>2.5 ? 0.7 : 1.0);
+    if(aGroup>2.5) a += -uArmUp*2.4;
+    if(aGroup>3.5) a += uWipe*sin(uTime*6.0)*0.35;
+    if(aGroup<2.5) a += uKneel*1.2;
+    p = swing(p, aPivot, a);
+  }
+  // cúi đầu
+  if(aGroup>4.5){ p = swing(p, vec3(0.0,2.3,0.0), uBow*0.6); }
+  // nhịp thở, thân run khi khóc
+  if(aGroup<0.5){
+    float k = smoothstep(1.0,1.6,p.y);
+    p.y += sin(uTime*1.1)*0.012*k + sin(uTime*9.0)*uCry*0.012*k;
+    p.x += sin(uTime*7.0)*uCry*0.006;
+  }
+  // quỳ xuống: phần trên hạ thấp
+  p.y -= uKneel*0.55*smoothstep(0.9,1.2,p.y);
+  if(aGroup>4.5){ p.x += sin(uTime*0.5)*0.012; p.x += uLook.x*0.08*smoothstep(2.3,3.0,p.y); p.y += uLook.y*0.03*smoothstep(2.3,3.0,p.y); }
+  p.x += sin(p.y*3.0 + uTime*2.0) * uWarp * 0.05;
+  p += (aDir + uWind*0.6) * e * (1.5 + aSeed*2.0);
+  p.y += e * (0.6 + aSeed*1.0);
+  p.x += sin(uTime*1.3 + aSeed*40.0) * 0.015 * (1.0 + uDis*3.0);
+  p.y += sin(uTime*0.9 + aSeed*17.0) * 0.012;
+  vec4 mv = modelViewMatrix * vec4(p,1.0);
+  gl_Position = projectionMatrix * mv;
+  float flick = 0.75 + 0.25*sin(uTime*2.2 + aSeed*31.0);
+  gl_PointSize = aSize * uPx / -mv.z * (1.0 + 0.5*uDis*(1.0-gone));
+  vA = uBright * flick * (1.0-gone) * (1.0 - 0.5*uDis);
+}`;
+const frag=`
+uniform vec3 uColor;
+varying float vA;
+void main(){
+  float a = smoothstep(0.5, 0.0, length(gl_PointCoord - 0.5));
+  a = pow(a, 1.5) * vA;
+  if(a < 0.01) discard;
+  gl_FragColor = vec4(uColor, a);
+}`;
+
+/* ================= SÀN ƯỚT VÀ HÌNH NGƯỜI ================= */
+// Sàn tối, hơi trong suốt, để hình phản chiếu hiện lên mờ bên dưới
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshBasicMaterial({color:0x02040a,transparent:true,opacity:.88,depthWrite:false}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-1.3;floor.renderOrder=-1;scene.add(floor);
+
+// Vệt sáng trên mặt đất ướt, lấy từ đốm sáng xa (cảnh kết)
+const puddle=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:glowTex,color:0xfff0d0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+puddle.rotation.x=-Math.PI/2;puddle.position.set(DOT_POS.x,-1.28,DOT_POS.z);puddle.scale.setScalar(4);puddle.visible=false;scene.add(puddle);
+
+const PARTS=[
+ {t:'e',c:[0,1.72,0],r:[.46,.62,.30],w:.36,g:0,pv:[0,0,0]},
+ {t:'e',c:[0,2.66,0],r:[.27,.33,.26],w:.14,g:5,pv:[0,0,0]},
+ {t:'c',a:[0,2.32,0],b:[0,2.46,0],r:.10,w:.03,g:0,pv:[0,0,0]},
+ {t:'e',c:[0,.98,0],r:[.36,.30,.26],w:.12,g:0,pv:[0,0,0]},
+ {t:'c',a:[-.5,2.1,0],b:[-.66,1.2,.12],r:.14,w:.10,g:3,pv:[-.5,2.1,0]},
+ {t:'c',a:[.5,2.1,0],b:[.66,1.2,.12],r:.14,w:.10,g:4,pv:[.5,2.1,0]},
+ {t:'c',a:[-.2,.98,0],b:[-.24,.08,0],r:.17,w:.10,g:1,pv:[-.2,.98,0]},
+ {t:'c',a:[.2,.98,0],b:[.24,.08,0],r:.17,w:.10,g:2,pv:[.2,.98,0]}
+];
+const WSUM=PARTS.reduce((s,p)=>s+p.w,0);
+function samplePart(p){
+ if(p.t==='e'){
+  const u=rnd(-1,1),th=rnd(0,Math.PI*2),s=Math.sqrt(1-u*u),k=.8+.2*Math.random();
+  return [p.c[0]+p.r[0]*s*Math.cos(th)*k,p.c[1]+p.r[1]*u*k,p.c[2]+p.r[2]*s*Math.sin(th)*k];
+ }
+ const A=new THREE.Vector3(...p.a),B=new THREE.Vector3(...p.b),ax=B.clone().sub(A);
+ const base=A.clone().addScaledVector(ax,Math.random());
+ const rv=new THREE.Vector3(rnd(-1,1),rnd(-1,1),rnd(-1,1));
+ const u=rv.cross(ax).normalize(),v=ax.clone().cross(u).normalize();
+ const ang=rnd(0,Math.PI*2),rad=p.r*(.85+.15*Math.random());
+ const q=base.addScaledVector(u,Math.cos(ang)*rad).addScaledVector(v,Math.sin(ang)*rad);
+ return [q.x,q.y,q.z];
+}
+function buildFigure(N){
+ const pos=new Float32Array(N*3),seed=new Float32Array(N),dir=new Float32Array(N*3),size=new Float32Array(N),grp=new Float32Array(N),piv=new Float32Array(N*3);
+ for(let i=0;i<N;i++){
+  let r=Math.random()*WSUM,part=PARTS[0];
+  for(const p of PARTS){if((r-=p.w)<=0){part=p;break}}
+  pos.set(samplePart(part),i*3);
+  seed[i]=Math.random();
+  const d=new THREE.Vector3(rnd(-1,1),rnd(-.3,1),rnd(-1,1)).normalize();
+  dir[i*3]=d.x;dir[i*3+1]=d.y;dir[i*3+2]=d.z;
+  size[i]=rnd(.03,.05);
+  grp[i]=part.g;
+  piv[i*3]=part.pv[0];piv[i*3+1]=part.pv[1];piv[i*3+2]=part.pv[2];
+ }
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ g.setAttribute('aSeed',new THREE.BufferAttribute(seed,1));
+ g.setAttribute('aDir',new THREE.BufferAttribute(dir,3));
+ g.setAttribute('aSize',new THREE.BufferAttribute(size,1));
+ g.setAttribute('aGroup',new THREE.BufferAttribute(grp,1));
+ g.setAttribute('aPivot',new THREE.BufferAttribute(piv,3));
+ return g;
+}
+function makeMat(color){
+ return new THREE.ShaderMaterial({
+  vertexShader:vert,fragmentShader:frag,
+  uniforms:{uDis:{value:0},uTime:{value:0},uBright:{value:1},uPx:{value:pxScale()},uMove:{value:.15},uWind:{value:WIND},uWarp:{value:0},uLook:{value:new THREE.Vector2()},uBow:{value:0},uCry:{value:0},uArmUp:{value:0},uKneel:{value:0},uWipe:{value:0},uColor:{value:C(color)}},
+  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending
+ });
+}
+function makeChar(color){
+ const group=new THREE.Group();group.position.y=-1.3;scene.add(group);
+ const geo=buildFigure(2800);
+ const mat=makeMat(color);
+ const points=new THREE.Points(geo,mat);group.add(points);
+ // bản phản chiếu lật ngược trên sàn ướt
+ const reflMat=makeMat(color);
+ const refl=new THREE.Points(geo,reflMat);refl.scale.y=-1;group.add(refl);
+ const gm=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.1),
+  new THREE.MeshBasicMaterial({map:glowTex,color,transparent:true,opacity:.12,blending:THREE.AdditiveBlending,depthWrite:false}));
+ gm.rotation.x=-Math.PI/2;gm.position.y=.01;group.add(gm);
+ return {group,mat,reflMat,gm,geo};
+}
+const A=makeChar(0xa8d0ff);   // anh
+const B=makeChar(0xffd9b8);   // em
+A.mat.uniforms.uColor.value=curTA;
+B.mat.uniforms.uColor.value=curTB;
+
+/* ================= DẢI KÝ ỨC (đứt đoạn khi rạn nứt) ================= */
+const RN=150;
+const ribbonGeo=new THREE.BufferGeometry();
+ribbonGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(RN*3),3));
+const ribbonMat=new THREE.PointsMaterial({map:glowTex,color:0xfff0d8,size:.09,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+const ribbon=new THREE.Points(ribbonGeo,ribbonMat);ribbon.visible=false;scene.add(ribbon);
+const ribbonA=new THREE.Vector3(),ribbonB=new THREE.Vector3();
+const ribbonTint=new THREE.Color();
+
+/* ================= DẢI SÁNG NHỎ BAY (chương 02) ================= */
+const STN=140;
+const streamSeed=Array.from({length:STN},()=>({p:Math.random(),s:Math.random()}));
+const streamGeo=new THREE.BufferGeometry();
+streamGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(STN*3),3));
+const streamMat=new THREE.PointsMaterial({map:glowTex,color:0xbfe0ff,size:.07,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+const streams=new THREE.Points(streamGeo,streamMat);streams.visible=false;scene.add(streams);
+
+/* ================= VÒNG SÁNG (chương 05) ================= */
+const RINGN=180;
+const ringPos=new Float32Array(RINGN*3);
+for(let i=0;i<RINGN;i++){
+ const a=i/RINGN*Math.PI*2,r=2.1+rnd(-.04,.04);
+ ringPos[i*3]=Math.cos(a)*r;ringPos[i*3+1]=Math.sin(a)*r*1.25;ringPos[i*3+2]=0;
+}
+const ringGeo=new THREE.BufferGeometry();
+ringGeo.setAttribute('position',new THREE.BufferAttribute(ringPos,3));
+const ringMat=new THREE.PointsMaterial({map:glowTex,color:0xffe6c8,size:.06,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+const ring=new THREE.Points(ringGeo,ringMat);ring.visible=false;scene.add(ring);
+
+/* ================= VẾT NỨT TRONG KHÔNG GIAN (chương 06) ================= */
+const crackPts=[];
+for(let i=0;i<=14;i++)crackPts.push(new THREE.Vector3(.4+rnd(-.35,.35),5-i*.7,-6));
+const crackMat=new THREE.LineBasicMaterial({color:0xcfe6ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+const crack=new THREE.Line(new THREE.BufferGeometry().setFromPoints(crackPts),crackMat);
+crack.visible=false;scene.add(crack);
+
+/* ================= ĐƯỜNG CHÂN TRỜI (chương 11) ================= */
+const horizonMat=new THREE.LineBasicMaterial({color:0x9ab8e0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+const horizon=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-40,-1.3,-30),new THREE.Vector3(40,-1.3,-30)]),horizonMat);
+horizon.visible=false;scene.add(horizon);
+
+/* ================= MƯA 3D ================= */
+function makeRain(n,box,color,speedMul){
+ const x=new Float32Array(n),y=new Float32Array(n),z=new Float32Array(n),spd=new Float32Array(n);
+ for(let i=0;i<n;i++){x[i]=rnd(box.x[0],box.x[1]);y[i]=rnd(box.y[0],box.y[1]);z[i]=rnd(box.z[0],box.z[1]);spd[i]=rnd(6,10)*speedMul}
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*6),3));
+ const mat=new THREE.LineBasicMaterial({color,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+ const obj=new THREE.LineSegments(geo,mat);obj.visible=false;scene.add(obj);
+ return {n,box,x,y,z,spd,geo,mat,obj};
+}
+function updateRain(r,intensity,dt){
+ if(intensity<.01){r.obj.visible=false;return}
+ r.obj.visible=true;
+ const p=r.geo.attributes.position.array;
+ for(let i=0;i<r.n;i++){
+  r.y[i]-=r.spd[i]*dt;
+  if(r.y[i]<r.box.y[0]){r.y[i]=r.box.y[1];r.x[i]=rnd(r.box.x[0],r.box.x[1])}
+  const x=r.x[i],y=r.y[i],z=r.z[i];
+  p[i*6]=x;p[i*6+1]=y;p[i*6+2]=z;p[i*6+3]=x-.1;p[i*6+4]=y+.5;p[i*6+5]=z;
+ }
+ r.geo.attributes.position.needsUpdate=true;
+ r.mat.opacity=intensity*.4;
+}
+const rainMain=makeRain(900,{x:[-7,9],y:[-3,7],z:[-4,3]},0xa9c7e5,1);
+const rainEnd=makeRain(1800,{x:[-20,20],y:[-3,9],z:[-6,34]},0xb5cfe8,.45);
+
+/* ================= SƯƠNG THỂ TÍCH (các lớp sương mềm) ================= */
+const fogs=[];
+for(let i=0;i<8;i++){
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0x2a3c5c,transparent:true,opacity:0,depthWrite:false,fog:false}));
+ s.position.set(rnd(-10,10),rnd(-1.5,2.5),rnd(-8,-14));
+ s.scale.setScalar(rnd(9,14));
+ s.userData.sp=rnd(.05,.15);
+ scene.add(s);fogs.push(s);
+}
+
+/* ================= ĐỒNG HỒ THỜI GIAN (chương 06–10) ================= */
+const clockGroup=new THREE.Group();scene.add(clockGroup);
+const dialPos=[];
+for(let i=0;i<120;i++){const a=i/120*Math.PI*2;dialPos.push(Math.cos(a)*.7,Math.sin(a)*.7,0)}
+const dialGeo=new THREE.BufferGeometry();
+dialGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(dialPos),3));
+const dialMat=new THREE.PointsMaterial({map:glowTex,color:0xdfeaff,size:.05,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+clockGroup.add(new THREE.Points(dialGeo,dialMat));
+const handMat=new THREE.LineBasicMaterial({color:0xdfeaff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+function makeHand(len){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0),new THREE.Vector3(0,len,0)]);return new THREE.Line(g,handMat)}
+const minuteHand=makeHand(.62),hourHand=makeHand(.4);
+clockGroup.add(minuteHand,hourHand);
+clockGroup.visible=false;
+let clockAng=0;
+
+/* ================= KÍNH VÔ HÌNH (chương 03, 06, 09) ================= */
+const crackCanvas=document.createElement('canvas');crackCanvas.width=512;crackCanvas.height=640;
+const crackCtx=crackCanvas.getContext('2d');
+const crackTex=new THREE.CanvasTexture(crackCanvas);
+const glass=new THREE.Mesh(new THREE.PlaneGeometry(3.2,4.4),new THREE.MeshBasicMaterial({map:crackTex,transparent:true,opacity:0,depthWrite:false,color:0xcfe9ff}));
+glass.position.set(1.5,.6,.5);glass.visible=false;scene.add(glass);
+let drawnCracks=-1;
+function drawCracks(n){
+ crackCtx.clearRect(0,0,512,640);
+ crackCtx.strokeStyle='rgba(220,240,255,0.85)';crackCtx.lineWidth=1.5;
+ crackCtx.shadowColor='#bfe0ff';crackCtx.shadowBlur=6;
+ for(let k=0;k<n;k++){
+  let x=256+rnd(-70,70),y=320+rnd(-80,80);
+  const ang0=Math.random()*Math.PI*2;
+  crackCtx.beginPath();crackCtx.moveTo(x,y);
+  for(let s=0;s<7;s++){const a=ang0+rnd(-.6,.6);x+=Math.cos(a)*rnd(25,55);y+=Math.sin(a)*rnd(25,55);crackCtx.lineTo(x,y)}
+  crackCtx.stroke();
+ }
+ crackTex.needsUpdate=true;
+}
+
+/* ================= LỜI CHƯA GỬI (chương 05, 06, 09) ================= */
+const msgs=[];let msgTimer=0;
+function textSprite(text){
+ const c=document.createElement('canvas');c.width=640;c.height=160;
+ const g=c.getContext('2d');
+ g.font='italic 40px Georgia, serif';g.textAlign='center';g.textBaseline='middle';
+ g.shadowColor='#8ab8ff';g.shadowBlur=14;g.fillStyle='#e4eeff';
+ g.fillText(text,320,80);
+ const tex=new THREE.CanvasTexture(c);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,opacity:0,depthWrite:false,fog:false}));
+ s.scale.set(2.4,.6,1);
+ return s;
+}
+function spawnMsg(){
+ const s=textSprite(UNSENT[Math.floor(Math.random()*UNSENT.length)]);
+ s.position.set((cur.ax+cur.bx)/2+rnd(-2,2),rnd(-.2,2.6),rnd(-.5,1.5));
+ scene.add(s);
+ msgs.push({s,age:0,life:6.5});
+}
+function removeMsg(m){
+ scene.remove(m.s);
+ m.s.material.map.dispose();m.s.material.dispose();
+}
+
+/* ================= VIÊN NHỎ TRONG NHẬT KÝ (mảnh kính) ================= */
+const shards=MEMORY_JOURNAL.map(entry=>{
+ const mesh=new THREE.Mesh(new THREE.OctahedronGeometry(.17,0),new THREE.MeshStandardMaterial({
+  color:0xbfe6ff,emissive:0x2a5a8a,emissiveIntensity:.9,roughness:.08,metalness:.1,transparent:true,opacity:0
+ }));
+ mesh.userData.entry=entry;mesh.userData.lv=0;
+ mesh.visible=false;scene.add(mesh);
+ return mesh;
+});
+
+/* ================= VẬT THỂ ẨN (các bí mật nhỏ) =================
+   Mỗi vật thể chỉ hiện trong chương của nó. Tìm được thì bí mật được mở. */
+const EGGS=[
+ {pos:[4.6,-1.6,0],ch:0,text:SECRET_TEXT},
+ {pos:[-2.8,-1.9,-1],ch:5,text:'Trong tiếng vọng của những lời hứa, có một lời chưa bao giờ được nói thành tiếng.'}
+];
+const eggFound=new Set();
+for(const e of EGGS){
+ e.sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffffff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+ e.sprite.scale.setScalar(.14);e.sprite.position.set(e.pos[0],e.pos[1],e.pos[2]);scene.add(e.sprite);
+}
+function openEggs(){
+ const t=EGGS.filter(e=>eggFound.has(e)).map(e=>e.text).join('\n\n');
+ openMemory({label:'Chương bí mật',text:t});
+}
+
+/* ================= ĐỐM SÁNG XA ================= */
+const dot=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xfff3d6,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+dot.position.copy(DOT_POS);dot.scale.set(.5,.5,1);scene.add(dot);
+
+/* ================= BÓNG QUÁ KHỨ (lùi lại một chương cũ) ================= */
+const echoes=[];
+function spawnEcho(ax,bx){
+ const list=[[A,ax,0xa8d0ff,0],[B,bx,0xffd9b8,cur.bDis]];
+ for(const [ch,x,col,dis0] of list){
+  const m=makeMat(col);
+  m.uniforms.uBright.value=.35;m.uniforms.uMove.value=cur.move;
+  const p=new THREE.Points(ch.geo,m);
+  const g=new THREE.Group();g.position.set(x,-1.3,0);g.add(p);scene.add(g);
+  m.uniforms.uDis.value=dis0;
+  echoes.push({g,m,age:0,life:dis0>0?4.5:3.5,base:.35,dis0});
+ }
+}
+
+/* ================= HIỆN ĐOẠN VĂN THEO TỪNG ĐOẠN ================= */
+let revealTok=0;
+function revealParagraphs(el,text){
+ const my=++revealTok;
+ el.innerHTML='';
+ text.split('\n\n').forEach((t,i)=>{
+  const p=document.createElement('p');
+  p.className='para';p.textContent=t;
+  el.appendChild(p);
+  setTimeout(()=>{if(my===revealTok)p.classList.add('show')},100+i*250);
+ });
+}
+
+/* ================= ĐIỀU KHIỂN ================= */
+let chapter=0;
+const TR=['none','fade','soft','none','warm','soft','flash','fade','soft','none','fade','fade'];
+function updateText(){
+ const c=chapters[chapter];
+ let eyebrow=c[0];
+ 
+ document.querySelector('#eyebrow').textContent=eyebrow;
+ document.querySelector('#title').textContent=c[1];
+ revealParagraphs(document.querySelector('#description'),c[2]);
+ document.querySelector('#chapterNo').textContent=String(chapter).padStart(2,'0')+' — 11';
+   const el=document.querySelector('.copy');el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade');
+}
+function playVeil(type){
+ const v=document.querySelector('#veil');
+ v.className='';void v.offsetWidth;
+ if(type!=='none')v.className='veil '+type;
+}
+
+
+/* Cảnh kết */
+const finale=document.querySelector('#finale');
+const finaleLines=[...finale.querySelectorAll('.fl')];
+const FIN_T=[64,70,76,82,88];
+const replayBtn=document.querySelector('#replayBtn');
+let endActive=false,endT=0;
+let endCount=0,endCounted=false;
+let endRain=0;
+// Đốm sáng ở xa, phía trước anh (cảnh kết)
+const END_LIGHT=new THREE.Vector3(-3.6,3.0,26);
+const endFront0=new THREE.Vector3(.3,.9,5.5),endFront1=new THREE.Vector3(.4,.7,4.6);
+const endBack=new THREE.Vector3(-3.5,2.4,-14),endFar=new THREE.Vector3(-4.5,3.2,-22);
+const endLook=new THREE.Vector3(.6,.6,0);
+// Dáng người trong cảnh kết, điều khiển bằng shader
+const pose={A:{bow:0,cry:0,armUp:0,kneel:0,wipe:0},B:{bow:0,cry:0,armUp:0,kneel:0,wipe:0}};
+const easeIO=x=>.5-.5*Math.cos(Math.PI*Math.min(Math.max(x,0),1));
+function resetPose(){for(const k of ['A','B'])for(const j in pose[k])pose[k][j]=0;endRain=0}
+function startEnding(){
+ endActive=true;endT=0;
+ endCounted=false;
+ document.body.classList.add('finale');
+ finaleLines.forEach(l=>l.classList.remove('show'));
+ replayBtn.classList.remove('show');
+ // đổi nhạc: nhạc 1 dừng, nhạc 2 bật
+ bgMusic1.pause();
+ bgMusic2.currentTime=0;bgMusic2.volume=.6;bgMusic2.play().catch(()=>{});
+}
+function stopEnding(){
+ if(!endActive)return;
+ endActive=false;
+ document.body.classList.remove('finale');
+ finaleLines.forEach(l=>l.classList.remove('show'));
+ replayBtn.classList.remove('show');
+ resetPose();
+ dot.position.copy(DOT_POS);
+ puddle.position.set(DOT_POS.x,-1.28,DOT_POS.z);
+ bgMusic2.pause();
+ if(soundOn){bgMusic1.volume=.5;bgMusic1.play().catch(()=>{})}
+}
+function updateEnding(dt){
+ endT+=dt;
+ const t=endT;
+ const fadeIn=easeIO(t/1.5);                  // 0–1.5s: hai người hiện rõ
+ const hug=easeIO((t-4)/8);                   // 4–12s: em tiến lại ôm anh
+ const cry=easeIO((t-2)/4);                   // anh bắt đầu khóc
+ const wipe=Math.max(0,1-Math.abs(t-15)/3);   // 12–18s: em lau nước mắt cho anh
+ const dis=easeIO((t-18)/6);                  // 18–24s: em tan thành hạt sáng
+ const rainAmt=easeIO((t-18)/4);              // trời đổ mưa khi em tan
+ const kneel=easeIO((t-24)/10);               // 24–34s: anh quỳ xuống, ôm mặt
+ const back=easeIO((t-34)/16);                // 34–50s: camera đi ra sau lưng anh
+ const far=easeIO((t-50)/12);                 // 50–62s: camera lùi xa dần
+
+ cur.ax=.6;cur.rotA=0;cur.dof=0;
+ cur.bx=1.9+(.95-1.9)*hug;
+ cur.bDis=dis;
+ cur.brA=.9*fadeIn;
+ cur.brB=.9*fadeIn*(1-dis);
+ pose.A.cry=cry;pose.A.bow=.25+.3*hug+.35*kneel;pose.A.kneel=kneel;pose.A.armUp=kneel;
+ pose.B.bow=.2*hug;pose.B.armUp=.3*hug+.2*wipe;pose.B.wipe=wipe;
+ endRain=rainAmt;
+
+ // camera: từ phía trước, vòng ra sau lưng anh, rồi lùi xa
+ const base=endFront0.clone().lerp(endFront1,easeIO(t/12));
+ const cx=base.x+(endBack.x-base.x)*back+Math.sin(back*Math.PI)*4+(endFar.x-endBack.x)*far;
+ const cy=base.y+(endBack.y-base.y)*back+(endFar.y-endBack.y)*far;
+ const cz=base.z+(endBack.z-base.z)*back+(endFar.z-endBack.z)*far;
+ camera.position.set(cx,cy,cz);
+ camera.lookAt(endLook.clone().lerp(END_LIGHT,far));
+
+ dot.position.copy(END_LIGHT);
+ puddle.position.set(END_LIGHT.x,-1.28,END_LIGHT.z);
+
+ finaleLines.forEach((l,i)=>{if(t>FIN_T[i])l.classList.add('show')});
+ if(!endCounted&&t>70){
+  endCounted=true;endCount++;
+  finale.querySelector('.extra').classList.toggle('on',endCount>1);
+ }
+ if(t>94)replayBtn.classList.add('show');
+}
+replayBtn.addEventListener('click',()=>{
+ 
+ go(0);go(0);scrollToChapter(0);
+});
+
+/* Lùi về chương cũ: hiện bóng quá khứ */
+function go(i){
+ const target=(i+chapters.length)%chapters.length;
+ if(target<chapter&&target!==0)spawnEcho(cur.ax,cur.bx);
+ chapter=target;
+ updateText();
+ playVeil(TR[chapter]);
+ if(ac&&soundOn){setAudioState(chapter);SFX[chapter]&&SFX[chapter]()}
+ if(chapter===11)startEnding();else stopEnding();
+ 
+}
+document.querySelector('#next').addEventListener('click',()=>{go(chapter+1);scrollToChapter(chapter)});
+addEventListener('keydown',e=>{
+ if(introActive)return;
+ if(e.key==='ArrowRight'){go(chapter+1);scrollToChapter(chapter)}
+ else if(e.key==='ArrowLeft'){go(chapter-1);scrollToChapter(chapter)}
+});
+
+/* ================= MỞ KÝ ỨC / CHƯƠNG BÍ MẬT ================= */
+const memEl=document.querySelector('#memory');
+const memLabel=document.querySelector('#memLabel');
+const memTitle=document.querySelector('#memTitle');
+const memText=document.querySelector('#memoryText');
+const memImg=document.querySelector('#memImg');
+function openMemory({label,title,date,text,img}){
+ memLabel.textContent=label||'Ký ức';
+ memTitle.textContent=(title||'')+(date?' · '+date:'');
+ memText.textContent=text||'';
+ memImg.innerHTML='';
+ if(img){const im=document.createElement('img');im.src=img;im.alt=title||'';memImg.appendChild(im)}
+ lastFocus=document.activeElement;
+ memEl.classList.add('open');
+ 
+ document.querySelector('#memoryClose').focus?.();
+}
+let lastFocus=null;
+function closeMemory(){memEl.classList.remove('open');lastFocus?.focus?.()}
+document.querySelector('#memoryClose').addEventListener('click',closeMemory);
+memEl.addEventListener('click',e=>{if(e.target===memEl)closeMemory()});
+
+/* Màn mở đầu: chạm để bật âm thanh, rồi câu chuyện bắt đầu */
+const startEl=document.querySelector('#start');
+let introActive=true;
+document.querySelector('#startBtn').addEventListener('click',()=>{
+ startSound();
+ setTimeout(()=>tone(1200,.09,'sine',.05,0,0),400);
+ startEl.classList.add('gone');
+ introActive=false;
+});
+
+// Bố cục theo màn hình: điện thoại dọc thì mở góc nhìn rộng hơn để hai người vẫn nằm trong khung
+function applyViewport(){
+ camera.aspect=innerWidth/innerHeight;
+ camera.fov=camera.aspect<.8?58:35;
+ camera.updateProjectionMatrix();
+ renderer.setPixelRatio(PR());renderer.setSize(innerWidth,innerHeight);
+ const px=pxScale();
+ for(const m of [A.mat,B.mat,A.reflMat,B.reflMat,parAMat,parBMat])m.uniforms.uPx.value=px;
+ sizeSpacer();
+}
+addEventListener('resize',applyViewport);
+
+let mx=0,ptrX=0,ptrY=0,holding=false,holdSlow=1;
+// Cuộn trang: mỗi chương tương ứng một màn hình
+const spacer=document.querySelector('#spacer');
+function sizeSpacer(){spacer.style.height=(chapters.length*innerHeight)+'px'}
+function scrollToChapter(i){window.scrollTo?.({top:i*innerHeight,behavior:'smooth'})}
+addEventListener('scroll',()=>{
+ const idx=Math.min(chapters.length-1,Math.max(0,Math.round((window.scrollY||0)/innerHeight)));
+ if(idx!==chapter)go(idx);
+});
+addEventListener('pointermove',e=>{
+ mx=(e.clientX/innerWidth-.5)*.45;
+ ptrX=(e.clientX/innerWidth)*2-1;
+ ptrY=-(e.clientY/innerHeight)*2+1;
+});
+
+/* Chạm vào mảnh kính hoặc vật thể ẩn */
+const raycaster=new THREE.Raycaster();
+const ndc=new THREE.Vector2();
+canvas.addEventListener('pointerdown',e=>{
+ ndc.set((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1);
+ raycaster.setFromCamera(ndc,camera);
+  const hits=raycaster.intersectObjects([...shards,...EGGS.map(e=>e.sprite)],false);
+ for(const h of hits){
+  const o=h.object;
+  const egg=EGGS.find(e=>e.sprite===o);
+  if(egg){
+   if(egg.sprite.material.opacity>.05&&!eggFound.has(egg)){
+    eggFound.add(egg);
+        openEggs();
+   }
+   return;
+  }
+  if(o.userData.lv>.3&&o.userData.entry.ch===chapter){
+   const en=o.userData.entry;
+   openMemory({label:'Ký ức',title:en.title,date:en.date,text:en.text,img:en.img});
+   return;
+  }
+ }
+});
+
+/* ================= VỆT SÁNG KHI NHÂN VẬT DI CHUYỂN ================= */
+const TRN=300;
+const trailPos=new Float32Array(TRN*3);
+for(let i=0;i<TRN;i++)trailPos[i*3+1]=-999;
+const trailLife=new Float32Array(TRN);
+let trailHead=0;
+const trailGeo=new THREE.BufferGeometry();
+trailGeo.setAttribute('position',new THREE.BufferAttribute(trailPos,3));
+const trailMat=new THREE.PointsMaterial({map:glowTex,color:0xc8dcff,size:.05,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending});
+scene.add(new THREE.Points(trailGeo,trailMat));
+
+/* ================= CHÒM SAO CỦA CHÚNG TA (phía sau hai người) =================
+   Mức hiện theo chương: rõ khi gần nhau, mờ dần khi chia xa. */
+const CONS=[0,0,.6,.6,.6,.6,.3,.3,.5,.6,.5,0];
+let consLevel=0;
+const STICK_PTS=[[0,2.85],[0,2.35],[-.45,2.15],[.45,2.15],[-.6,1.5],[.6,1.5],[-.65,.95],[.65,.95],[0,1.1],[-.22,1.0],[.22,1.0],[-.25,.5],[.25,.5],[-.27,0],[.27,0]];
+const STICK_LINES=[[0,1],[1,2],[1,3],[2,4],[3,5],[4,6],[5,7],[1,8],[8,9],[8,10],[9,11],[10,12],[11,13],[12,14]];
+function makeStick(color){
+ const group=new THREE.Group();group.scale.setScalar(.5);group.visible=false;scene.add(group);
+ const lp=[];
+ for(const [a,b] of STICK_LINES)lp.push(new THREE.Vector3(STICK_PTS[a][0],STICK_PTS[a][1],0),new THREE.Vector3(STICK_PTS[b][0],STICK_PTS[b][1],0));
+ const lineMat=new THREE.LineBasicMaterial({color,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+ group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lp),lineMat));
+ const stars=STICK_PTS.map(p=>{
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+  s.position.set(p[0],p[1],0);s.scale.setScalar(.35);s.userData.rank=Math.random();
+  group.add(s);return s;
+ });
+ return {group,lineMat,stars};
+}
+const constelA=makeStick(0xa8d0ff);
+const constelB=makeStick(0xffd9b8);
+
+/* ================= QUẢ CẦU KÝ ỨC (kéo để xoay) ================= */
+// mức sáng của quả cầu theo từng chương: sáng khi hạnh phúc, nứt khi cãi nhau, tắt dần khi chia xa
+const CORE=[0,0,.5,.7,1,1,.6,.2,.5,.15,.05,0];
+let coreLevel=0,coreRotX=0,coreRotY=0,dragging=false,dragX=0,dragY=0;
+const core=new THREE.Group();core.position.set(1.5,1.1,-1.8);core.visible=false;scene.add(core);
+const coreShell=new THREE.Mesh(new THREE.SphereGeometry(.55,32,24),new THREE.MeshBasicMaterial({color:0x9fd0ff,wireframe:true,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+core.add(coreShell);
+const innerPos=new Float32Array(220*3);
+for(let i=0;i<220;i++){
+ const u=rnd(-1,1),th=rnd(0,Math.PI*2),s=Math.sqrt(1-u*u),r=.45*Math.cbrt(Math.random());
+ innerPos[i*3]=r*s*Math.cos(th);innerPos[i*3+1]=r*u;innerPos[i*3+2]=r*s*Math.sin(th);
+}
+const innerGeo=new THREE.BufferGeometry();
+innerGeo.setAttribute('position',new THREE.BufferAttribute(innerPos,3));
+const innerMat=new THREE.PointsMaterial({map:glowTex,color:0xfff0d8,size:.05,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+core.add(new THREE.Points(innerGeo,innerMat));
+canvas.addEventListener('pointerdown',e=>{
+ ndc.set((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1);
+ raycaster.setFromCamera(ndc,camera);
+ if(coreLevel>.3&&raycaster.intersectObject(coreShell).length){
+  dragging=true;dragX=e.clientX;dragY=e.clientY;return;
+ }
+ const onThing=raycaster.intersectObjects([...shards,...EGGS.map(e=>e.sprite)],false).length>0;
+ if(!onThing)holding=true;
+});
+addEventListener('pointermove',e=>{
+ if(!dragging)return;
+ coreRotY+=(e.clientX-dragX)*.01;coreRotX+=(e.clientY-dragY)*.01;
+ dragX=e.clientX;dragY=e.clientY;
+});
+addEventListener('pointerup',()=>{dragging=false;holding=false});
+addEventListener('pointercancel',()=>{dragging=false;holding=false});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault()});
+canvas.addEventListener('webglcontextrestored',()=>location.reload());
+
+/* ================= CHỮ CHẢY TRÊN KÍNH (chương 03–09) ================= */
+const GLASS_WORDS=['Em còn nhớ không?','Đừng quên nhé.','Trời lại mưa rồi.','Anh vẫn ở đây.'];
+const drops=[];let dropTimer=0;
+function spawnDrop(){
+ const s=textSprite(GLASS_WORDS[Math.floor(Math.random()*GLASS_WORDS.length)]);
+ s.scale.set(1.8,.45,1);
+ s.position.set(glass.position.x+rnd(-1.3,1.3),rnd(1.8,3.0),.6);
+ scene.add(s);drops.push({s,age:0,life:4.5});
+}
+
+/* ================= NƠI TỪNG CÓ NHAU (chương 10–11) ================= */
+const EMPTY=[0,0,0,0,0,0,0,0,0,0,.8,1];
+let emptyLevel=0;
+const emptyGroup=new THREE.Group();emptyGroup.position.set(3.6,-1.3,0);emptyGroup.visible=false;scene.add(emptyGroup);
+const emptyMat=new THREE.LineBasicMaterial({color:0x9ab8e0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+const edgeOf=(w,h,d)=>new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d));
+const swingBar=new THREE.LineSegments(edgeOf(2.2,.08,.08),emptyMat);swingBar.position.set(0,2.6,0);
+const ropes=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([
+ new THREE.Vector3(-.6,2.6,0),new THREE.Vector3(-.6,.6,0),new THREE.Vector3(.6,2.6,0),new THREE.Vector3(.6,.6,0)]),emptyMat);
+const swingSeat=new THREE.LineSegments(edgeOf(1.1,.06,.45),emptyMat);swingSeat.position.set(0,.6,0);
+const benchSeat=new THREE.LineSegments(edgeOf(2,.08,.5),emptyMat);benchSeat.position.set(2.4,.5,0);
+const benchL=new THREE.LineSegments(edgeOf(.08,.5,.5),emptyMat);benchL.position.set(1.55,.25,0);
+const benchR=new THREE.LineSegments(edgeOf(.08,.5,.5),emptyMat);benchR.position.set(3.25,.25,0);
+emptyGroup.add(swingBar,ropes,swingSeat,benchSeat,benchL,benchR);
+const pathPts=[];for(let i=0;i<80;i++){const t=i/79;pathPts.push(new THREE.Vector3(-.6+t*.8,.02,2-t*12))}
+const pathMat=new THREE.PointsMaterial({map:glowTex,color:0x9ab8e0,size:.06,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+emptyGroup.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(pathPts),pathMat));
+
+/* ================= DÒNG THỜI GIAN SONG SONG (chương 09) ================= */
+const PAR=[0,0,0,0,0,0,0,0,0,1,0,0];
+let parLevel=0;
+const parA=new THREE.Group();parA.position.set(.9,-1.3,-2.5);parA.visible=false;scene.add(parA);
+const parAMat=makeMat(0xa8d0ff);parAMat.uniforms.uMove.value=.3;
+parA.add(new THREE.Points(A.geo,parAMat));
+const parB=new THREE.Group();parB.position.set(2.3,-1.3,-2.5);parB.visible=false;scene.add(parB);
+const parBMat=makeMat(0xffd9b8);parBMat.uniforms.uMove.value=.3;
+parB.add(new THREE.Points(B.geo,parBMat));
+
+/* ================= VÒNG LẶP ================= */
+const clock=new THREE.Clock();
+let T=0;
+const L=(c,t,speed,dt)=>c+(t-c)*(1-Math.exp(-dt*speed));
+const CL=(c,t,speed,dt)=>c.lerp(t,1-Math.exp(-dt*speed));
+
+function frame(){
+ requestAnimationFrame(frame);
+ const dt=Math.min(clock.getDelta(),.05);
+  holdSlow=L(holdSlow,holding?.3:1,4,dt);
+ const sdt=dt*cur.slow*holdSlow;          // thời gian trong thế giới (chậm lại khi chia xa)
+ T+=sdt;
+ const sc=SCENES[chapter];
+
+ for(const k of NUM_KEYS){
+  const speed=k==='bDis'?.4:1.4;
+  cur[k]=L(cur[k],sc[k],speed,dt);
+ }
+ if(sc.bDis===1&&cur.bDis>.97)cur.bDis=1;
+ CL(curBg,BG[chapter],1.2,dt);CL(curTA,TA[chapter],1.2,dt);CL(curTB,TB[chapter],1.2,dt);
+ renderer.setClearColor(curBg);
+
+ // Camera
+ if(!endActive){
+  CL(camCur,new THREE.Vector3(...sc.cam),.9,dt);
+  CL(lookCur,new THREE.Vector3(...sc.look),.9,dt);
+ }
+ if(endActive){
+  updateEnding(dt);
+ }else{
+  const shk=cur.shake*.03;
+  camera.position.set(
+   camCur.x+Math.sin(T*41)*shk+Math.sin(T*.3)*.05,
+   camCur.y+Math.sin(T*37)*shk,
+   camCur.z
+  );
+  camera.lookAt(lookCur);
+ }
+
+ const flk=1-cur.flicker*.4*(.5+.5*Math.sin(T*23)*Math.sin(T*5.3));
+
+ // Anh (A)
+ A.group.position.x=cur.ax;
+ A.group.position.y=-1.3+Math.sin(T*.8)*.02;
+ A.group.rotation.y=cur.rotA+mx*.3+Math.sin(T*.22)*.03;
+ A.mat.uniforms.uDis.value=0;
+ A.mat.uniforms.uBright.value=cur.brA*flk;
+ A.mat.uniforms.uMove.value=cur.move;
+ A.mat.uniforms.uTime.value=T;
+ A.mat.uniforms.uWarp.value=cur.warp;
+ A.mat.uniforms.uLook.value.set(ptrX,ptrY);
+ A.mat.uniforms.uBow.value=pose.A.bow;A.mat.uniforms.uCry.value=pose.A.cry;A.mat.uniforms.uArmUp.value=pose.A.armUp;A.mat.uniforms.uKneel.value=pose.A.kneel;A.mat.uniforms.uWipe.value=pose.A.wipe;
+ A.reflMat.uniforms.uDis.value=0;
+ A.reflMat.uniforms.uBright.value=cur.brA*flk*.22;
+ A.reflMat.uniforms.uMove.value=cur.move;
+ A.reflMat.uniforms.uTime.value=T;
+ A.gm.material.opacity=.14*cur.brA;
+
+ // Em (B)
+ B.group.position.x=cur.bx;
+ B.group.position.y=-1.3+Math.sin(T*.8+1.3)*.02;
+ B.group.rotation.y=mx*.3-Math.sin(T*.22)*.03;
+ B.mat.uniforms.uDis.value=cur.bDis;
+ B.mat.uniforms.uBright.value=cur.brB*flk;
+ B.mat.uniforms.uMove.value=cur.move;
+ B.mat.uniforms.uTime.value=T;
+ B.mat.uniforms.uWarp.value=cur.warp;
+ B.mat.uniforms.uLook.value.set(ptrX,ptrY);
+ B.mat.uniforms.uBow.value=pose.B.bow;B.mat.uniforms.uCry.value=pose.B.cry;B.mat.uniforms.uArmUp.value=pose.B.armUp;B.mat.uniforms.uKneel.value=pose.B.kneel;B.mat.uniforms.uWipe.value=pose.B.wipe;
+ B.reflMat.uniforms.uDis.value=cur.bDis;
+ B.reflMat.uniforms.uBright.value=cur.brB*flk*.22;
+ B.reflMat.uniforms.uMove.value=cur.move;
+ B.reflMat.uniforms.uTime.value=T;
+ B.gm.material.opacity=.14*cur.brB*(1-cur.bDis);
+
+ // Dải ký ức
+ if(cur.ribbon>.01){
+  ribbon.visible=true;
+  ribbonA.set(cur.ax,-1.05,.2);ribbonB.set(cur.bx,-1.05,.2);
+  const amp=.03+cur.ribbon*.05+cur.shake*.3,w=6+cur.shake*7;
+  const arr=ribbonGeo.attributes.position.array;
+  for(let i=0;i<RN;i++){
+   const t=i/(RN-1),s=Math.sin(Math.PI*t);
+   let x=ribbonA.x+(ribbonB.x-ribbonA.x)*t;
+   let y=ribbonA.y+(ribbonB.y-ribbonA.y)*t;
+   let z=ribbonA.z+(ribbonB.z-ribbonA.z)*t;
+   y-=s*.15*(1-cur.shake*.6);
+   y+=Math.sin(t*Math.PI*5-T*w)*amp*s;
+   z+=Math.cos(t*Math.PI*3+T*w*.6)*amp*.8*s;
+   const block=Math.floor(i/10),h=(block*.618034)%1;
+   if(h<cur.brk){x=0;y=-999;z=0}
+   arr[i*3]=x;arr[i*3+1]=y;arr[i*3+2]=z;
+  }
+  ribbonGeo.attributes.position.needsUpdate=true;
+  ribbonMat.opacity=cur.ribbon*(.7+.3*Math.sin(T*9)*cur.shake);
+  ribbonTint.copy(curTA).lerp(curTB,.5).lerp(C(0xfff0d8),.5);
+  ribbonMat.color.copy(ribbonTint);
+ }else ribbon.visible=false;
+
+ // Dải sáng nhỏ bay
+ if(cur.streams>.01){
+  streams.visible=true;
+  const arr=streamGeo.attributes.position.array;
+  const ax=cur.ax,ay=-1.05,bx=cur.bx;
+  for(let i=0;i<STN;i++){
+   const sd=streamSeed[i];
+   const t=(sd.p+T*.12*(.5+sd.s))%1,s=Math.sin(Math.PI*t);
+   arr[i*3]=ax+(bx-ax)*t;
+   arr[i*3+1]=ay+Math.sin(t*Math.PI*2+T*2+sd.s*6)*.25*s;
+   arr[i*3+2]=Math.cos(t*Math.PI*2+sd.s*5)*.3*s;
+  }
+  streamGeo.attributes.position.needsUpdate=true;
+  streamMat.opacity=cur.streams*.9;
+ }else streams.visible=false;
+
+ // Vòng sáng
+ if(cur.ring>.01){
+  ring.visible=true;
+  ring.position.set((cur.ax+cur.bx)/2,-1.3+1.25,0);
+  ring.rotation.y=Math.sin(T*.3)*.4;
+  ringMat.opacity=cur.ring*(.6+.2*Math.sin(T*3));
+ }else ring.visible=false;
+
+ // Vết nứt
+ if(cur.crack>.01){
+  crack.visible=true;
+  crackMat.opacity=cur.crack*(.35+.65*Math.max(0,Math.sin(T*17)*Math.sin(T*5.3)));
+ }else crack.visible=false;
+
+ // Đường chân trời
+ if(cur.horizon>.01){horizon.visible=true;horizonMat.opacity=cur.horizon*.6}
+ else horizon.visible=false;
+
+ // Lời chưa gửi
+ if(cur.msg>.5){
+  msgTimer-=sdt;
+  if(msgTimer<=0&&msgs.length<4){spawnMsg();msgTimer=3.6}
+ }
+ for(let i=msgs.length-1;i>=0;i--){
+  const m=msgs[i];
+  m.age+=sdt;
+  m.s.position.y+=.12*sdt;
+  const fadeIn=Math.min(m.age/1.2,1);
+  const fadeOut=1-Math.min(Math.max((m.age-(m.life-2))/2,0),1);
+  const k=1+(1-fadeOut)*.3;
+  m.s.scale.set(2.4*k,.6*k,1);
+  m.s.material.opacity=fadeIn*fadeOut*.9*cur.msg;
+  if(m.age>m.life){removeMsg(m);msgs.splice(i,1)}
+ }
+
+ // Đồng hồ thời gian
+ clockAng+=cur.clockSpd*sdt;
+ clockGroup.visible=cur.clockOn>.01;
+ if(clockGroup.visible){
+  clockGroup.position.set((cur.ax+cur.bx)/2,2.8,-.9);
+  minuteHand.rotation.z=-clockAng;
+  hourHand.rotation.z=-clockAng/12;
+  dialMat.opacity=cur.clockOn*.5;
+  handMat.opacity=cur.clockOn*.8;
+ }
+
+ // Kính vô hình
+ glass.visible=cur.glass>.01;
+ if(glass.visible){
+  glass.material.opacity=cur.glass;
+  glass.position.x=(cur.ax+cur.bx)/2;
+  const n=Math.floor(cur.crackG+.001);
+  if(n!==drawnCracks){drawCracks(n);drawnCracks=n}
+ }
+
+ // Sương thể tích
+ for(const s of fogs){
+  s.position.x+=s.userData.sp*sdt;
+  if(s.position.x>12)s.position.x=-12;
+  s.material.opacity=cur.fog*.07;
+ }
+
+ // Mảnh kính ký ức
+ for(const mesh of shards){
+  const e=mesh.userData.entry;
+  mesh.userData.lv=L(mesh.userData.lv,chapter===e.ch?1:0,3,dt);
+  const lv=mesh.userData.lv;
+  mesh.visible=lv>.01;
+  mesh.material.opacity=lv*.75;
+  mesh.position.set((cur.ax+cur.bx)/2+e.off[0],e.off[1]+Math.sin(T*1.3+e.ch)*.06,e.off[2]);
+  mesh.rotation.y+=dt*.6;mesh.rotation.x+=dt*.3;
+ }
+
+ // Vật thể ẩn: chỉ nhấp nháy rất mờ trong chương 00 và đến khi tìm thấy
+ for(const e of EGGS){
+  e.sprite.material.opacity=(chapter===e.ch&&!eggFound.has(e))?.3*(.6+.4*Math.sin(T*1.7)):0;
+ }
+
+ // Mưa
+ updateRain(rainMain,cur.rain,sdt);
+ updateRain(rainEnd,endActive?endRain:cur.rainEnd,sdt);
+ document.querySelector('.rain').style.opacity=String(.26*(.25+cur.rain));
+
+ // Đốm sáng xa và vệt sáng trên mặt đất ướt
+ const pulse=.8+.2*Math.sin(T*2.2);
+ dot.material.opacity=cur.dot*pulse;
+ dot.scale.setScalar(endActive?1.6:.5);
+ puddle.visible=cur.puddle>.01;
+ if(puddle.visible){
+  const endP=endActive?Math.min(endT/24,1):0;
+  puddle.material.opacity=cur.puddle*pulse*.45;
+  puddle.scale.setScalar(4*(1-.45*endP));
+ }
+
+ // Bóng quá khứ
+ for(let i=echoes.length-1;i>=0;i--){
+  const e=echoes[i];
+  e.age+=dt;
+  e.m.uniforms.uBright.value=Math.max(e.base*(1-e.age/e.life),0);
+  e.m.uniforms.uTime.value=T;
+  if(e.dis0>0)e.m.uniforms.uDis.value=e.dis0*(1-e.age/e.life);
+  if(e.age>e.life){scene.remove(e.g);e.m.dispose();echoes.splice(i,1)}
+ }
+
+ // Chữ chảy trên kính
+ if(cur.glass>.2){
+  dropTimer-=sdt;
+  if(dropTimer<=0&&drops.length<3){spawnDrop();dropTimer=4.5}
+ }
+ for(let i=drops.length-1;i>=0;i--){
+  const d=drops[i];
+  d.age+=sdt;d.s.position.y-=.25*sdt;
+  const fi=Math.min(d.age/.8,1),fo=1-Math.min(Math.max((d.age-(d.life-1.5))/1.5,0),1);
+  d.s.material.opacity=fi*fo*.85;
+  if(d.age>d.life){scene.remove(d.s);d.s.material.map.dispose();d.s.material.dispose();drops.splice(i,1)}
+ }
+
+ // Nơi từng có nhau
+ emptyLevel=L(emptyLevel,EMPTY[chapter],1.2,dt);
+ emptyGroup.visible=emptyLevel>.01;
+ emptyMat.opacity=emptyLevel*.7;
+ pathMat.opacity=emptyLevel*.5;
+
+ // Dòng thời gian song song
+ parLevel=L(parLevel,PAR[chapter],1.2,dt);
+ parA.visible=parLevel>.01;parB.visible=parLevel>.01;
+ parAMat.uniforms.uBright.value=parLevel*.3;
+ parBMat.uniforms.uBright.value=parLevel*.3;
+ parAMat.uniforms.uTime.value=T;parBMat.uniforms.uTime.value=T;
+
+ // Chòm sao
+ consLevel=L(consLevel,CONS[chapter],1.2,dt);
+ const vis=consLevel>.01;
+ constelA.group.visible=vis;constelB.group.visible=vis;
+ const sepC=Math.max(0,cur.bx-cur.ax);
+ const fC=Math.min(Math.max((sepC-1.2)/2.5,0),1);   // 0 khi gần, 1 khi xa
+ constelA.group.position.set(cur.ax,1.2,-4);
+ constelB.group.position.set(cur.bx,1.2,-4);
+ constelA.lineMat.opacity=consLevel*.5;
+ for(const s of constelA.stars)s.material.opacity=L(s.material.opacity,consLevel*.9,4,dt);
+ const bAlive=consLevel*(1-cur.bDis);
+ constelB.lineMat.opacity=bAlive*.5*(1-fC*.7);
+ for(const s of constelB.stars){
+  const want=s.userData.rank>fC?bAlive*.9:0;
+  s.material.opacity=L(s.material.opacity,want,6,dt);
+ }
+
+ // Quả cầu ký ức
+ coreLevel=L(coreLevel,CORE[chapter],1.4,dt);
+ core.visible=coreLevel>.01;
+ if(core.visible){
+  core.position.set((cur.ax+cur.bx)/2,1.1,-1.8);
+  core.rotation.set(coreRotX,coreRotY+T*.15,0);
+  coreShell.material.opacity=coreLevel*.22;
+  innerMat.opacity=coreLevel*(.6+.3*Math.sin(T*2.5));
+ }
+
+ // Vệt sáng theo chuyển động
+ if(cur.move>.2&&Math.random()<cur.move*.5){
+  const i=trailHead;trailHead=(trailHead+1)%TRN;
+  trailPos[i*3]=cur.ax+rnd(-.3,.3);trailPos[i*3+1]=-1.3+rnd(.2,1.4);trailPos[i*3+2]=rnd(-.2,.2);
+  trailLife[i]=1.2;
+ }
+ for(let i=0;i<TRN;i++){
+  if(trailLife[i]>0){
+   trailLife[i]-=sdt;trailPos[i*3+1]+=.06*sdt;
+   if(trailLife[i]<=0)trailPos[i*3+1]=-999;
+  }
+ }
+ trailGeo.attributes.position.needsUpdate=true;
+
+ // Chùm sáng đèn pin (chỉ cảnh kết)
+ const beamLevel=0;
+ beamMat.opacity=beamLevel;
+ beam.visible=beamLevel>.001;
+ if(beam.visible){
+  const hand=A.group.localToWorld(new THREE.Vector3(.66,1.2,.12));
+  const dir=new THREE.Vector3().subVectors(hand,DOT_POS);
+  const len=dir.length();
+  beam.position.copy(DOT_POS).addScaledVector(dir,.5);
+  beam.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());
+  beam.scale.set(1,len,1);
+ }
+
+ renderer.render(scene,camera);
+}
+
+/* Chùm đèn pin */
+const beamMat=new THREE.MeshBasicMaterial({color:0xfff0d0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+const beam=new THREE.Mesh(new THREE.ConeGeometry(.25,1,32,1,true),beamMat);
+beam.visible=false;scene.add(beam);
+
+applyViewport();
+updateText();
+
+frame();
+</script>
+</body>
+</html>
